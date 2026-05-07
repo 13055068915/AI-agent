@@ -1,0 +1,29 @@
+run:
+  name: demo_run
+  output_dir: runs/demo_run
+  max_rounds: 3
+  stop_if_score_above: 0.92
+
+llm:
+  backend: mock
+
+task:
+  title: "Optimize 5F MCTF video preprocessing model"
+  description: |
+    We are developing a neural video preprocessing model for H.266/VVC.
+    Current directions include 5-frame shared-pair MCTF, temporal cue,
+    propagated feature, motion confidence, residual refine, and gate/nogate ablation.
+    Coordinate agents to propose the next model improvement plan,
+    evaluate risks, and produce a concise experiment plan.
+
+context:
+  project_domain: "video coding, H.266/VVC, learned preprocessing"
+  target_metrics: [bpp_sur, bpp_H266, ssim_M, ms_ssim_M, vmaf_M, bd_rate]
+  preferred_qp: 42
+  notes: |
+    Avoid over-smoothing, ghosting, and bitrate increase.
+    Prefer stable, interpretable modifications.
+
+tools:
+  allow_shell: false
+  allow_file_write: true
